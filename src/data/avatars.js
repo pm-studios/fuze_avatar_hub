@@ -9,7 +9,7 @@ const API_BASE_URL = isDev
   : 'https://api.fuzeapp.services';
 
 const PROFILE_BASE_URL = isDev
-  ? 'https://dev-web.fuzeapp.services'
+  ? 'https://fuzeapp.services'
   : 'https://panaxgames.com';
 
 // Fetch avatars from real API

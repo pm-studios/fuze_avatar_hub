@@ -138,7 +138,7 @@ function AvatarEditorModal({ isOpen, onClose }) {
     trackButtonClick('save_and_signup')
     if (savedUuidRef.current) {
       const baseUrl = isDev
-        ? 'https://dev-web.fuzeapp.services/login'
+        ? 'https://fuzeapp.services/login'
         : 'https://panaxgames.com/login'
       const loginUrl = `${baseUrl}/?avatar_preset_uuid=${savedUuidRef.current}`
       window.open(loginUrl, '_blank', 'noopener,noreferrer')

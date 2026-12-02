@@ -114,7 +114,12 @@ function AvatarGrid({ onOpenModal }) {
     let cancelled = false;
     setLoading(true);
     cardRefsRef.current.clear();
-    fetchAvatars(currentPage, ITEMS_PER_PAGE, sort).then(({ avatars, total }) => {
+    // 그리드 컴포넌트가 준비될 때까지 스켈레톤을 유지 — 카드 CSS 배경이 먼저 보였다가 캔버스 배경으로 바뀌는 깜빡임 방지 (최대 5초)
+    const gridReady = Promise.race([
+      customElements.whenDefined('oz-avatar-grid'),
+      new Promise((r) => setTimeout(r, 5000)),
+    ]);
+    Promise.all([fetchAvatars(currentPage, ITEMS_PER_PAGE, sort), gridReady]).then(([{ avatars, total }]) => {
       if (cancelled) return;
       setAvatars(avatars);
       setTotalCount(total);
@@ -144,6 +149,7 @@ function AvatarGrid({ onOpenModal }) {
             presetUrl: `${API_BASE_URL}/accounts/${a.id}/avatar-json/`,
             element: cardRefsRef.current.get(String(a.id)),
             bgColor: getSlotBgColor(a.backgroundColor),
+            snapshotUrl: a.fullImageUrl || undefined,
           }))
           .filter(s => s.element);
         grid.setSlots(slots);

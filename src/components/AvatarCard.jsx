@@ -207,10 +207,12 @@ const AvatarCard = forwardRef(({ avatar, index = 0, registerSlot, onHover }, ref
         onMouseEnter={() => onHover?.(true)}
         onMouseLeave={() => onHover?.(false)}
       >
-        {/* 로딩 스피너 — slot-loaded 이벤트 시 React가 동적 제거 */}
-        <div className="card-avatar-loading">
-          <div className="card-avatar-spinner" />
-        </div>
+        {/* 로딩 스피너 — 전신샷이 있으면 oz-avatar-grid 가 그 사진을 띄우므로 없음. slot-loaded 이벤트 시 React가 동적 제거 */}
+        {!avatar.fullImageUrl && (
+          <div className="card-avatar-loading">
+            <div className="card-avatar-spinner" />
+          </div>
+        )}
       </div>
 
       <div className="card-footer" style={{ background: footerBgColor }}>

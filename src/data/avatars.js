@@ -37,7 +37,8 @@ export const fetchAvatars = async (page = 0, pageSize = 20, ordering = '') => {
     backgroundColor: avatar.background_custom_color,
     message: avatar.message,
     coverImageUrl: avatar.cover_img_url,
-    gameName: avatar.game_name
+    gameName: avatar.game_name,
+    fullImageUrl: avatar.avatar_full_img_url || null
   }));
 
   return {

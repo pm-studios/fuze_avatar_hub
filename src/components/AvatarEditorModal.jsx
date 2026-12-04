@@ -49,11 +49,21 @@ function ensureOzEditorScript() {
   document.head.appendChild(script)
 }
 
+// 눕힌 폰 — AvatarEditorModal.css 의 '폰(가로)' 조건과 같아야 한다
+const phoneLandscape = window.matchMedia('(orientation: landscape) and (max-height: 500px)')
+
 function AvatarEditorModal({ isOpen, onClose }) {
+  const [isPhoneLandscape, setIsPhoneLandscape] = useState(phoneLandscape.matches)
   const [showSavePopup, setShowSavePopup] = useState(false)
   const [showCompletePopup, setShowCompletePopup] = useState(false)
   const editorRef = useRef(null)
   const savedUuidRef = useRef(null)
+
+  useEffect(() => {
+    const update = () => setIsPhoneLandscape(phoneLandscape.matches)
+    phoneLandscape.addEventListener('change', update)
+    return () => phoneLandscape.removeEventListener('change', update)
+  }, [])
 
   // 모달 열릴 때 트래킹 + 스크립트 로드
   useEffect(() => {
@@ -179,6 +189,7 @@ function AvatarEditorModal({ isOpen, onClose }) {
             ref={editorRef}
             hub-mode=""
             auto-load-default=""
+            layout={isPhoneLandscape ? 'horizontal' : undefined}
             base-url={AVATAR_CDN_BASE}
             style={{ width: '100%', height: '100%', display: 'block' }}
           />

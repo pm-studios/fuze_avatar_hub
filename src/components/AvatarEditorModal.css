@@ -50,6 +50,21 @@
   }
 }
 
+/* 폰(가로): 화면을 거의 채운다. 편집기 배치는 AvatarEditorModal.jsx 가 layout="horizontal" 로 바꾼다 (조건을 같게 유지) */
+@media (orientation: landscape) and (max-height: 500px) {
+  .unity-modal-overlay {
+    padding: 8px;
+  }
+  .unity-modal-content {
+    width: 100%;
+    max-width: none;
+    height: calc(100vh - 16px);
+    height: calc(100dvh - 16px);
+    max-height: none;
+    aspect-ratio: auto;
+  }
+}
+
 .unity-container {
   flex: 1;
   position: relative;
